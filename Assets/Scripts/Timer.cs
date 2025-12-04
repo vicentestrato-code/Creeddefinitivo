@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class Timer : MonoBehaviour
 {
+	public string nomeDoFilho = "GameOver";
+
 	[SerializeField] TextMeshProUGUI textoTimer;
 
 	[SerializeField] float tempoRestante;
@@ -13,7 +15,8 @@ public class Timer : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        Transform filho = transform.Find(nomeDoFilho);
+		filho.gameObject.SetActive(false);
     }
 
     // Update is called once per frame
@@ -29,11 +32,23 @@ public class Timer : MonoBehaviour
 		textoTimer.color = Color.red;
 		//GameOver();
 		acabou = true;
-		Time.timeScale = 0f;
-	}	
+
+		Transform filho = transform.Find(nomeDoFilho);
+		filho.gameObject.SetActive(true);
+    
+
+		Time.timeScale = 1f;
+	}
+		
 	int minutos = Mathf.FloorToInt(tempoRestante / 60);
 	int segundos = Mathf.FloorToInt(tempoRestante % 60);
 	
 	textoTimer.text = string.Format("{0:00}:{1:00}", minutos, segundos);
+
+
+
+	}
     }
-}
+	
+
+

@@ -6,7 +6,16 @@ public class botoesmenu : MonoBehaviour
     
     public void IniciarJogo()
     {
-        SceneManager.LoadScene("jogo");
+        SceneManager.LoadScene("Jogo");
         
+    }
+    public void VoltarAoMenu()
+    {
+        SceneManager.LoadScene("Menu");
+    
+    }
+    public void SairDoJogo()
+    {
+        Application.Quit();
     }
 }
